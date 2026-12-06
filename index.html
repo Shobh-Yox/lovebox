@@ -21,6 +21,9 @@ textarea{min-height:110px;resize:vertical}
 label{display:block;text-align:left;font:600 14px system-ui;margin-top:10px}
 .panel{display:none}.panel.active{display:block}
 #shareBox{display:none;overflow-wrap:anywhere}
+#qrWrap{background:#fff7fa;border:1px solid #f4d4e0;border-radius:18px;padding:16px;margin:16px auto;max-width:290px}
+#qrcode{display:flex;justify-content:center;align-items:center;min-height:220px;background:#fff;border-radius:12px;padding:10px}
+#qrcode img,#qrcode canvas{max-width:100%;height:auto!important}
 #viewer{display:none}
 .small{font:13px system-ui;color:#987584}
 .gift-stage{padding:30px 5px}
@@ -109,11 +112,12 @@ footer{padding:10px 15px 28px;color:#987584;font:13px system-ui}
 <button class="primary" onclick="make('hug')">Create hug link 🫂</button>
 </section>
 
-<div class="card" id="shareBox"><h2>Your LoveBox is ready! 💗</h2><p>Anyone with this link can open it.</p><p id="shareUrl"></p><button class="primary" onclick="copyLink()">Copy share link</button><button onclick="preview()">Preview</button></div>
+<div class="card" id="shareBox"><h2>Your LoveBox is ready! 💗</h2><p>Share the link or let them scan this QR code.</p><p id="shareUrl"></p><div id="qrWrap"><h3>Scan to open 💗</h3><div id="qrcode" aria-label="QR code for this LoveBox"></div><p class="small" id="qrStatus">Your QR code will appear here.</p></div><button class="primary" onclick="copyLink()">Copy share link</button><button onclick="downloadQR()">Download QR PNG</button><button onclick="preview()">Preview</button></div>
 </div>
 <section class="card" id="viewer"></section>
 </main>
 <footer>Made with ♡ LoveBox</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 let shareLink='';
@@ -128,7 +132,16 @@ function finish(d){
  const text=d.type==='gallery'?'Preparing your photos…':'';
  try{
   shareLink=location.href.split('#')[0]+'#lovebox='+encodeURIComponent(encodeData(d));
-  $('shareUrl').textContent=shareLink;$('shareBox').style.display='block';$('shareBox').scrollIntoView({behavior:'smooth'});
+  $('shareUrl').textContent=shareLink;
+  $('qrcode').innerHTML='';
+  $('qrStatus').textContent='Creating your QR code…';
+  if(window.QRCode){
+   try{
+    new QRCode($('qrcode'),{text:shareLink,width:220,height:220,colorDark:'#704052',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.L});
+    $('qrStatus').textContent='Scan this code to open the surprise.';
+   }catch(qrError){$('qrStatus').textContent='This surprise link is too long for a QR code. Try fewer or smaller photos.';}
+  }else{$('qrStatus').textContent='QR generator could not load. Please check your internet connection and try again.';}
+  $('shareBox').style.display='block';$('shareBox').scrollIntoView({behavior:'smooth'});
  }catch(e){alert('This surprise is too large to share. Try fewer or smaller photos.');}
 }
 function make(type){
@@ -174,6 +187,14 @@ async function makeGallery(){
 function copyLink(){
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(shareLink).then(()=>alert('Link copied! 💗')).catch(()=>prompt('Copy your link:',shareLink));
  else prompt('Copy your link:',shareLink);
+}
+function downloadQR(){
+ const canvas=$('qrcode').querySelector('canvas');
+ if(!canvas){alert('The QR code is not ready yet. Please try again.');return;}
+ const link=document.createElement('a');
+ link.href=canvas.toDataURL('image/png');
+ link.download='LoveBox-QR.png';
+ document.body.appendChild(link);link.click();link.remove();
 }
 function preview(){location.hash=shareLink.split('#')[1];showShared();}
 function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
