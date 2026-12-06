@@ -33,6 +33,11 @@ label{display:block;text-align:left;font:600 14px system-ui;margin-top:10px}
 .giftbox.open .gift-bow{transform:translate(-20px,-42px) rotate(-25deg);transition:.8s}
 .gift-reveal{display:none;background:#fff3f7;border-radius:18px;padding:18px;white-space:pre-wrap}
 .gift-reveal.show{display:block;animation:rise .8s}
+.ring-reveal{text-align:center;padding:12px}
+.diamond-ring{font-size:76px;display:inline-block;filter:drop-shadow(0 0 9px #f4c542);animation:ringSparkle 1.8s ease-in-out infinite}
+.ring-sparkles{font-size:25px;letter-spacing:12px;animation:twinkle 1.2s ease-in-out infinite alternate}
+@keyframes ringSparkle{0%,100%{transform:scale(1) rotate(-7deg);filter:drop-shadow(0 0 5px #f4c542)}50%{transform:scale(1.12) rotate(7deg);filter:drop-shadow(0 0 17px #ffd700)}}
+@keyframes twinkle{from{opacity:.45;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 .letter-paper{background:#fffaf0;border:1px solid #e8d8b8;border-radius:5px;padding:25px 22px;text-align:left;box-shadow:3px 5px 12px #6e4b241c;max-width:540px;margin:20px auto;min-height:220px;background-image:repeating-linear-gradient(transparent 0 31px,#eadfca 32px)}
 .letter-paper h2{font:italic 25px cursive;color:#92516a}
@@ -65,8 +70,7 @@ footer{padding:10px 15px 28px;color:#987584;font:13px system-ui}
 <h2>🎁 A gift with a little reveal</h2>
 <label>From</label><input id="giftFrom" placeholder="Your name">
 <label>To</label><input id="giftTo" placeholder="Their name">
-<label>Gift title</label><input id="giftName" placeholder="A little something for you">
-<label>Message inside</label><textarea id="giftMessage" placeholder="Write your surprise message..."></textarea>
+<p class="small">A sparkling diamond ring is waiting inside the box. 💍</p>
 <button class="primary" onclick="make('gift')">Create gift link 🎀</button>
 </section>
 
@@ -129,12 +133,12 @@ function finish(d){
 }
 function make(type){
  let d={type};
- if(type==='gift')Object.assign(d,{from:val('giftFrom'),to:val('giftTo'),name:val('giftName'),message:val('giftMessage')});
+ if(type==='gift')Object.assign(d,{from:val('giftFrom'),to:val('giftTo')});
  if(type==='letter')Object.assign(d,{from:val('letterFrom'),to:val('letterTo'),message:val('letterMessage')});
  if(type==='reasons')Object.assign(d,{from:val('reasonsFrom'),to:val('reasonsTo'),reasons:val('reasonsList').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,100)});
  if(type==='hug')Object.assign(d,{from:val('hugFrom'),to:val('hugTo'),message:val('hugMessage')});
  if(type==='reasons'&&!d.reasons.length){alert('Please write at least one reason.');return;}
- if(type!=='reasons'&&!d.message){alert('Please write your message first.');return;}
+ if(type!=='reasons'&&type!=='gift'&&!d.message){alert('Please write your message first.');return;}
  finish(d);
 }
 function resizeImage(file){
@@ -178,7 +182,7 @@ function showShared(){
  try{
   const d=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(9))))));
   let html='';
-  if(d.type==='gift')html=`<div class="gift-stage"><div class="giftbox" id="giftbox"><div class="gift-base"></div><div class="gift-lid"></div><div class="gift-ribbon"></div><div class="gift-bow">🎀</div></div><p>Tap the gift to open it!</p><div class="gift-reveal" id="giftReveal"><h2>${safe(d.name)||'A gift for you'} 💗</h2><p>${safe(d.message)}</p><p>With love, ${safe(d.from)}</p></div></div>`;
+  if(d.type==='gift')html=`<div class="gift-stage"><div class="giftbox" id="giftbox"><div class="gift-base"></div><div class="gift-lid"></div><div class="gift-ribbon"></div><div class="gift-bow">🎀</div></div><p>Tap the gift to open it!</p><div class="gift-reveal ring-reveal" id="giftReveal"><div class="ring-sparkles">✨ ✨ ✨</div><div class="diamond-ring">💍</div><h2>A little sparkle, just for you 💗</h2><p>With love, ${safe(d.from)||'someone special'}</p><div class="ring-sparkles">✨ ✨ ✨</div></div></div>`;
   if(d.type==='letter')html=`<div class="letter-paper"><h2>Dear ${safe(d.to)||'you'},</h2><p>${safe(d.message)}</p><p>With love,<br>${safe(d.from)} ♡</p></div>`;
   if(d.type==='reasons')html=`<h2>Reasons I love you, ${safe(d.to)||'you'} 💗</h2><div class="reason" id="reasonText">Tap below to reveal the first reason.</div><p id="reasonCount">0 of ${(d.reasons||[]).length}</p><button class="primary" id="nextReason">Reveal a reason 💗</button><p>— ${safe(d.from)}</p>`;
   if(d.type==='hug')html=`<div class="hug-hearts">💗 ✨ 💗</div><div class="hug-scene">🧸💕🧸</div><h2>A big virtual hug for ${safe(d.to)||'you'}!</h2><p>${safe(d.message)}</p><p>With love, ${safe(d.from)}</p>`;
