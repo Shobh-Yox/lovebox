@@ -1,292 +1,194 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff0f5">
 <title>LoveBox ♡</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:20px;background:#fff0f5;color:#704052;font-family:Arial,sans-serif;text-align:center}
-header{padding:20px}
-h1{font-size:45px;color:#bd4776;margin:5px}
-main{max-width:680px;margin:auto}
-.card{background:white;padding:22px;border-radius:22px;margin:15px auto;box-shadow:0 5px 20px #d98ca522}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
-button{border:0;border-radius:18px;padding:12px;background:#f8d5e2;color:#873b5b;font-weight:bold;cursor:pointer;margin:4px}
-button.active,.primary{background:#b94775;color:white}
-input,textarea{width:100%;padding:13px;margin:8px 0;border:1px solid #edc5d4;border-radius:12px;font:inherit}
-textarea{height:120px}
-.panel{display:none}
-.panel.active{display:block}
-#shareBox,#viewer{display:none}
-#viewer.show{display:block}
-#shareUrl{overflow-wrap:anywhere;font-size:13px}
-.gift{font-size:85px;animation:bob 1.5s infinite}
-.heart{font-size:75px;animation:pulse 1s infinite}
-.reason{font-size:23px;background:#fff0f5;padding:25px;border-radius:18px;margin:15px}
-.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:15px}
-@keyframes bob{50%{transform:translateY(-8px)}}
-@keyframes pulse{50%{transform:scale(1.2)}}
-footer{padding:20px;color:#987b88}
-@media(max-width:430px){.tabs{grid-template-columns:repeat(2,1fr)}}
+body{margin:0;background:linear-gradient(145deg,#fff7fa,#ffe8f0);color:#704052;font-family:Georgia,serif;text-align:center}
+header{padding:28px 15px 10px}
+h1{font:800 48px/1.1 system-ui;color:#b94775;margin:0}
+header p{font:15px system-ui;color:#987584}
+main{max-width:720px;margin:auto;padding:12px 15px 40px}
+.card{background:#fff;border:1px solid #f7dce6;border-radius:23px;padding:21px;margin:14px 0;box-shadow:0 8px 25px #b9477512}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+button{border:0;border-radius:20px;padding:12px 15px;background:#f8d9e5;color:#85445e;font:700 14px system-ui;cursor:pointer;margin:4px}
+button.active,.primary{background:#b94775;color:#fff}
+input,textarea{width:100%;padding:12px;border:1px solid #edc5d4;border-radius:12px;margin:7px 0;font:15px system-ui;color:#704052}
+textarea{min-height:110px;resize:vertical}
+label{display:block;text-align:left;font:600 14px system-ui;margin-top:10px}
+.panel{display:none}.panel.active{display:block}
+#shareBox{display:none;overflow-wrap:anywhere}
+#viewer{display:none}
+.small{font:13px system-ui;color:#987584}
+.gift-stage{padding:30px 5px}
+.giftbox{position:relative;width:130px;height:105px;margin:35px auto 20px;cursor:pointer}
+.gift-base{position:absolute;bottom:0;left:10px;width:110px;height:72px;background:#ee8db0;border-radius:7px;box-shadow:inset -12px 0 #d96f98}
+.gift-lid{position:absolute;z-index:2;top:13px;left:0;width:130px;height:27px;background:#f5b3ca;border-radius:7px;transform-origin:12px 25px;transition:transform .8s}
+.gift-ribbon{position:absolute;z-index:3;left:55px;top:13px;width:20px;height:92px;background:#fff0a8}
+.gift-bow{position:absolute;z-index:4;top:0;left:48px;font-size:35px}
+.giftbox.open .gift-lid{transform:translate(-22px,-42px) rotate(-28deg)}
+.giftbox.open .gift-bow{transform:translate(-20px,-42px) rotate(-25deg);transition:.8s}
+.gift-reveal{display:none;background:#fff3f7;border-radius:18px;padding:18px;white-space:pre-wrap}
+.gift-reveal.show{display:block;animation:rise .8s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.letter-paper{background:#fffaf0;border:1px solid #e8d8b8;border-radius:5px;padding:25px 22px;text-align:left;box-shadow:3px 5px 12px #6e4b241c;max-width:540px;margin:20px auto;min-height:220px;background-image:repeating-linear-gradient(transparent 0 31px,#eadfca 32px)}
+.letter-paper h2{font:italic 25px cursive;color:#92516a}
+.letter-paper p{font:italic 19px/32px "Brush Script MT","Segoe Script",cursive;white-space:pre-wrap}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}
+.reason{font:700 22px system-ui;background:#fff1f6;padding:25px;border-radius:18px;margin:15px 0}
+.hug-scene{font-size:76px;margin:18px;animation:squeeze 1.5s infinite ease-in-out}
+.hug-hearts{font-size:24px;animation:float 2s infinite ease-in-out}
+@keyframes squeeze{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+footer{padding:10px 15px 28px;color:#987584;font:13px system-ui}
+@media(max-width:430px){.tabs{grid-template-columns:repeat(2,1fr)}.card{padding:16px}}
 </style>
 </head>
 <body>
-<header>
-<h1>LoveBox ♡</h1>
-<p>Little surprises, big love 💗</p>
-</header>
-
+<header><h1>LoveBox ♡</h1><p>Little surprises, big love 💗</p></header>
 <main>
 <div id="creator">
-<div class="card">
-<h2>Create a little moment 💗</h2>
-<p>Choose a surprise, personalise it and share its link.</p>
-</div>
-
-<div class="tabs">
-<button class="active" data-tab="gift">🎁 Gift Box</button>
-<button data-tab="letter">💌 Love Letter</button>
-<button data-tab="surprise">✨ Surprise</button>
-<button data-tab="gallery">🖼️ Gallery</button>
-<button data-tab="reasons">💗 100 Reasons</button>
-<button data-tab="hug">🫂 Virtual Hug</button>
-</div>
+<div class="card"><h2>Make someone feel special</h2><p>Choose a surprise, personalise it, and share the link. No account needed.</p></div>
+<nav class="tabs">
+<button class="tab active" data-tab="gift">🎁 Gift Box</button>
+<button class="tab" data-tab="letter">💌 Love Letter</button>
+<button class="tab" data-tab="gallery">🖼️ Memory Gallery</button>
+<button class="tab" data-tab="reasons">💗 100 Reasons</button>
+<button class="tab" data-tab="hug">🫂 Virtual Hug</button>
+</nav>
 
 <section class="card panel active" id="panel-gift">
-<h2>🎁 Gift Box</h2>
-<input id="giftFrom" placeholder="Your name">
-<input id="giftTo" placeholder="Their name">
-<input id="giftName" placeholder="What's inside the gift?">
-<textarea id="giftMessage" placeholder="Write your secret message..."></textarea>
-<button class="primary" onclick="make('gift')">Wrap my gift 🎀</button>
+<h2>🎁 A gift with a little reveal</h2>
+<label>From</label><input id="giftFrom" placeholder="Your name">
+<label>To</label><input id="giftTo" placeholder="Their name">
+<label>Gift title</label><input id="giftName" placeholder="A little something for you">
+<label>Message inside</label><textarea id="giftMessage" placeholder="Write your surprise message..."></textarea>
+<button class="primary" onclick="make('gift')">Create gift link 🎀</button>
 </section>
 
 <section class="card panel" id="panel-letter">
-<h2>💌 Love Letter</h2>
-<input id="letterTo" placeholder="Dear...">
-<input id="letterFrom" placeholder="From...">
-<textarea id="letterMessage" placeholder="Write your letter..."></textarea>
+<h2>💌 A handwritten-style letter</h2>
+<label>Dear</label><input id="letterTo" placeholder="Their name">
+<label>From</label><input id="letterFrom" placeholder="Your name">
+<label>Your letter</label><textarea id="letterMessage" placeholder="Write from the heart..."></textarea>
 <button class="primary" onclick="make('letter')">Seal my letter 💌</button>
 </section>
 
-<section class="card panel" id="panel-surprise">
-<h2>✨ Surprise Page</h2>
-<input id="surpriseTitle" placeholder="Surprise title">
-<input id="surpriseFrom" placeholder="Your name">
-<textarea id="surpriseMessage" placeholder="Write your surprise..."></textarea>
-<button class="primary" onclick="make('surprise')">Create surprise ✨</button>
-</section>
-
 <section class="card panel" id="panel-gallery">
-<h2>🖼️ Memory Gallery</h2>
-<input id="galleryTitle" placeholder="Gallery title">
-<input id="galleryFrom" placeholder="Your name">
-<textarea id="galleryImages" placeholder="Paste image URLs, one per line"></textarea>
-<textarea id="galleryCaption" placeholder="Write a caption..."></textarea>
-<button class="primary" onclick="make('gallery')">Create gallery 🖼️</button>
+<h2>🖼️ Our memories</h2>
+<label>Gallery title</label><input id="galleryTitle" placeholder="Our little memories">
+<label>From</label><input id="galleryFrom" placeholder="Your name">
+<label>Choose photos from your phone (up to 4)</label>
+<input id="galleryFiles" type="file" accept="image/*" multiple>
+<p class="small">Photos are resized before being added to the share link. Choose a few small photos for a link that is easier to send.</p>
+<label>Caption</label><textarea id="galleryCaption" placeholder="A little note about these memories..."></textarea>
+<button class="primary" onclick="makeGallery()">Create memory link 🖼️</button>
 </section>
 
 <section class="card panel" id="panel-reasons">
-<h2>💗 100 Reasons</h2>
-<input id="reasonsTo" placeholder="For whom?">
-<input id="reasonsFrom" placeholder="Your name">
-<textarea id="reasonsList" placeholder="Write one reason per line..."></textarea>
-<button class="primary" onclick="make('reasons')">Create reasons 💗</button>
+<h2>💗 Reasons I love you</h2>
+<label>For</label><input id="reasonsTo" placeholder="Their name">
+<label>From</label><input id="reasonsFrom" placeholder="Your name">
+<label>Write one reason per line (up to 100)</label><textarea id="reasonsList" placeholder="Your smile makes my day&#10;You make me laugh&#10;You are wonderfully you"></textarea>
+<button class="primary" onclick="make('reasons')">Create reasons link 💗</button>
 </section>
 
 <section class="card panel" id="panel-hug">
-<h2>🫂 Virtual Hug</h2>
-<input id="hugTo" placeholder="Their name">
-<input id="hugFrom" placeholder="Your name">
-<textarea id="hugMessage" placeholder="Write your little note..."></textarea>
-<button class="primary" onclick="make('hug')">Send a hug 🫂</button>
+<h2>🫂 Send a warm hug</h2>
+<label>To</label><input id="hugTo" placeholder="Their name">
+<label>From</label><input id="hugFrom" placeholder="Your name">
+<label>Your note</label><textarea id="hugMessage" placeholder="Sending you a big virtual hug..."></textarea>
+<button class="primary" onclick="make('hug')">Create hug link 🫂</button>
 </section>
 
-<div class="card" id="shareBox">
-<h2>Your LoveBox is ready! 💗</h2>
-<p>Share this link:</p>
-<p id="shareUrl"></p>
-<button class="primary" onclick="copyLink()">Copy link</button>
-<button onclick="preview()">Preview</button>
+<div class="card" id="shareBox"><h2>Your LoveBox is ready! 💗</h2><p>Anyone with this link can open it.</p><p id="shareUrl"></p><button class="primary" onclick="copyLink()">Copy share link</button><button onclick="preview()">Preview</button></div>
 </div>
-</div>
-
 <section class="card" id="viewer"></section>
 </main>
-
 <footer>Made with ♡ LoveBox</footer>
-
 <script>
 const $=id=>document.getElementById(id);
 let shareLink='';
-
-document.querySelectorAll('.tabs button').forEach(button=>{
-button.addEventListener('click',()=>{
-document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-button.classList.add('active');
-$('panel-'+button.dataset.tab).classList.add('active');
-$('shareBox').style.display='none';
-});
-});
-
-function val(id){return $(id).value.trim()}
-
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+ b.classList.add('active');$('panel-'+b.dataset.tab).classList.add('active');$('shareBox').style.display='none';
+}));
+const val=id=>$(id).value.trim();
+function encodeData(d){return btoa(unescape(encodeURIComponent(JSON.stringify(d))));}
+function finish(d){
+ const text=d.type==='gallery'?'Preparing your photos…':'';
+ try{
+  shareLink=location.href.split('#')[0]+'#lovebox='+encodeURIComponent(encodeData(d));
+  $('shareUrl').textContent=shareLink;$('shareBox').style.display='block';$('shareBox').scrollIntoView({behavior:'smooth'});
+ }catch(e){alert('This surprise is too large to share. Try fewer or smaller photos.');}
+}
 function make(type){
-let d={type};
-
-if(type==='gift')Object.assign(d,{
-from:val('giftFrom'),to:val('giftTo'),
-name:val('giftName'),message:val('giftMessage')
-});
-
-if(type==='letter')Object.assign(d,{
-from:val('letterFrom'),to:val('letterTo'),
-message:val('letterMessage')
-});
-
-if(type==='surprise')Object.assign(d,{
-from:val('surpriseFrom'),title:val('surpriseTitle'),
-message:val('surpriseMessage')
-});
-
-if(type==='gallery')Object.assign(d,{
-from:val('galleryFrom'),title:val('galleryTitle'),
-caption:val('galleryCaption'),
-images:val('galleryImages').split('\n')
-.map(x=>x.trim())
-.filter(x=>/^https?:\/\//i.test(x)).slice(0,6)
-});
-
-if(type==='reasons')Object.assign(d,{
-from:val('reasonsFrom'),to:val('reasonsTo'),
-reasons:val('reasonsList').split('\n')
-.map(x=>x.trim()).filter(Boolean).slice(0,100)
-});
-
-if(type==='hug')Object.assign(d,{
-from:val('hugFrom'),to:val('hugTo'),
-message:val('hugMessage')
-});
-
-let valid=type==='gallery'?d.images.length>0:
-type==='reasons'?d.reasons.length>0:!!d.message;
-
-if(!valid){
-alert('Please add some content first 💗');
-return;
+ let d={type};
+ if(type==='gift')Object.assign(d,{from:val('giftFrom'),to:val('giftTo'),name:val('giftName'),message:val('giftMessage')});
+ if(type==='letter')Object.assign(d,{from:val('letterFrom'),to:val('letterTo'),message:val('letterMessage')});
+ if(type==='reasons')Object.assign(d,{from:val('reasonsFrom'),to:val('reasonsTo'),reasons:val('reasonsList').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,100)});
+ if(type==='hug')Object.assign(d,{from:val('hugFrom'),to:val('hugTo'),message:val('hugMessage')});
+ if(type==='reasons'&&!d.reasons.length){alert('Please write at least one reason.');return;}
+ if(type!=='reasons'&&!d.message){alert('Please write your message first.');return;}
+ finish(d);
 }
-
-try{
-let encoded=btoa(unescape(encodeURIComponent(JSON.stringify(d))));
-shareLink=location.href.split('#')[0]+'#lovebox='+encodeURIComponent(encoded);
-$('shareUrl').textContent=shareLink;
-$('shareBox').style.display='block';
-$('shareBox').scrollIntoView({behavior:'smooth'});
-}catch(e){alert('Could not create link. Please try again.')}
+function resizeImage(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onerror=reject;
+  reader.onload=()=>{
+   const img=new Image();img.onerror=reject;
+   img.onload=()=>{
+    const scale=Math.min(1,650/Math.max(img.width,img.height));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL('image/jpeg',0.62));
+   };
+   img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+ });
 }
-
+async function makeGallery(){
+ const files=Array.from($('galleryFiles').files).slice(0,4);
+ if(!files.length){alert('Please choose at least one photo from your phone.');return;}
+ if(files.some(f=>!f.type.startsWith('image/'))){alert('Please choose image files only.');return;}
+ const button=document.querySelector('#panel-gallery .primary');
+ button.disabled=true;button.textContent='Preparing photos…';
+ try{
+  const images=await Promise.all(files.map(resizeImage));
+  finish({type:'gallery',title:val('galleryTitle'),from:val('galleryFrom'),caption:val('galleryCaption'),images});
+ }catch(e){alert('Could not read one of those photos. Please try another image.');}
+ button.disabled=false;button.textContent='Create memory link 🖼️';
+}
 function copyLink(){
-if(navigator.clipboard && window.isSecureContext){
-navigator.clipboard.writeText(shareLink)
-.then(()=>alert('Link copied! 💗'))
-.catch(()=>prompt('Copy this link:',shareLink));
-}else{
-prompt('Copy this link:',shareLink);
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(shareLink).then(()=>alert('Link copied! 💗')).catch(()=>prompt('Copy your link:',shareLink));
+ else prompt('Copy your link:',shareLink);
 }
+function preview(){location.hash=shareLink.split('#')[1];showShared();}
+function safe(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function showShared(){
+ if(!location.hash.startsWith('#lovebox='))return;
+ try{
+  const d=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(9))))));
+  let html='';
+  if(d.type==='gift')html=`<div class="gift-stage"><div class="giftbox" id="giftbox"><div class="gift-base"></div><div class="gift-lid"></div><div class="gift-ribbon"></div><div class="gift-bow">🎀</div></div><p>Tap the gift to open it!</p><div class="gift-reveal" id="giftReveal"><h2>${safe(d.name)||'A gift for you'} 💗</h2><p>${safe(d.message)}</p><p>With love, ${safe(d.from)}</p></div></div>`;
+  if(d.type==='letter')html=`<div class="letter-paper"><h2>Dear ${safe(d.to)||'you'},</h2><p>${safe(d.message)}</p><p>With love,<br>${safe(d.from)} ♡</p></div>`;
+  if(d.type==='reasons')html=`<h2>Reasons I love you, ${safe(d.to)||'you'} 💗</h2><div class="reason" id="reasonText">Tap below to reveal the first reason.</div><p id="reasonCount">0 of ${(d.reasons||[]).length}</p><button class="primary" id="nextReason">Reveal a reason 💗</button><p>— ${safe(d.from)}</p>`;
+  if(d.type==='hug')html=`<div class="hug-hearts">💗 ✨ 💗</div><div class="hug-scene">🧸💕🧸</div><h2>A big virtual hug for ${safe(d.to)||'you'}!</h2><p>${safe(d.message)}</p><p>With love, ${safe(d.from)}</p>`;
+  if(d.type==='gallery')html=`<h2>${safe(d.title)||'Our memories'} 🖼️</h2><div class="gallery">${(d.images||[]).map(src=>`<img src="${src}" alt="Shared memory">`).join('')}</div><p>${safe(d.caption)}</p><p>— ${safe(d.from)}</p>`;
+  $('creator').style.display='none';$('viewer').style.display='block';$('viewer').innerHTML=html;
+  if(d.type==='gift')$('giftbox').onclick=()=>{$('giftbox').classList.add('open');$('giftReveal').classList.add('show');};
+  if(d.type==='reasons'){let i=0;$('nextReason').onclick=()=>{if(i<d.reasons.length){$('reasonText').textContent=d.reasons[i++];$('reasonCount').textContent=i+' of '+d.reasons.length+' revealed';}if(i>=d.reasons.length)$('nextReason').textContent='All revealed 💗';};}
+ }catch(e){$('creator').style.display='none';$('viewer').style.display='block';$('viewer').textContent='This LoveBox link seems invalid.';}
 }
-
-function preview(){
-location.hash=shareLink.split('#')[1];
-showGift();
-}
-
-function safe(s){
-return String(s||'').replace(/[&<>"']/g,c=>({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-}
-
-function showGift(){
-if(!location.hash.startsWith('#lovebox='))return;
-
-try{
-let encoded=decodeURIComponent(location.hash.slice(9));
-let d=JSON.parse(decodeURIComponent(escape(atob(encoded))));
-let html='';
-
-if(d.type==='gift'){
-html=`<div class="gift">🎁</div>
-<h2>A gift for ${safe(d.to)||'you'}!</h2>
-<h3>${safe(d.name)}</h3>
-<p>${safe(d.message)}</p>`;
-}
-
-if(d.type==='letter'){
-html=`<div class="gift">💌</div>
-<h2>Dear ${safe(d.to)||'you'},</h2>
-<p style="white-space:pre-wrap">${safe(d.message)}</p>
-<p>With love, ${safe(d.from)} ♡</p>`;
-}
-
-if(d.type==='surprise'){
-html=`<div class="gift">✨</div>
-<h2>${safe(d.title)||'A surprise for you'}</h2>
-<p style="white-space:pre-wrap">${safe(d.message)}</p>
-<p>— ${safe(d.from)}</p>`;
-}
-
-if(d.type==='gallery'){
-let images=(d.images||[]).filter(url=>/^https?:\/\//i.test(url));
-html=`<h2>${safe(d.title)||'Our Memories'} 🖼️</h2>
-<div class="gallery">${images.map(url=>
-`<img src="${safe(url)}" alt="Memory">`).join('')}</div>
-<p>${safe(d.caption)}</p><p>— ${safe(d.from)}</p>`;
-}
-
-if(d.type==='reasons'){
-let reasons=d.reasons||[];
-html=`<h2>100 Reasons I love you 💗</h2>
-<div class="reason" id="reasonText">Tap below to reveal the first reason!</div>
-<p id="reasonCount">0 of ${reasons.length} revealed</p>
-<button class="primary" id="nextReason">Reveal a reason 💗</button>
-<p>— ${safe(d.from)}</p>`;
-}
-
-if(d.type==='hug'){
-html=`<div class="heart">💗</div>
-<h2>A big virtual hug for ${safe(d.to)||'you'}!</h2>
-<p>${safe(d.message)}</p>
-<p>With love, ${safe(d.from)}</p>`;
-}
-
-$('creator').style.display='none';
-$('viewer').innerHTML=html;
-$('viewer').style.display='block';
-
-if(d.type==='reasons'){
-let i=0;
-$('nextReason').onclick=()=>{
-if(i<d.reasons.length){
-$('reasonText').textContent=d.reasons[i];
-i++;
-$('reasonCount').textContent=i+' of '+d.reasons.length+' revealed';
-}
-if(i>=d.reasons.length)$('nextReason').textContent='All revealed 💗';
-};
-}
-
-}catch(e){
-$('creator').style.display='none';
-$('viewer').style.display='block';
-$('viewer').innerHTML='<h2>Oops! 💗</h2><p>This surprise link is invalid.</p>';
-}
-}
-
-showGift();
+showShared();
 </script>
 </body>
 </html>
